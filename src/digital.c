@@ -43,3 +43,44 @@ int posicao(char d)
 
     return -1;
 }
+
+/* Insere novas informacoes na arvore */ 
+int inserir(PT raiz, const char *chave){
+	PT atual = raiz;
+	int i, pos;
+	
+	// Verifica se a raiz ou string sao validas
+	if(raiz == NULL || chave == NULL){
+		return -1; // Retorna -1, pois a raiz ou string sao invalidas
+	}
+	
+	// Vai do primeiro ao ultimo caracter da polavra ate o \0 para terminar a busca
+	for(i = 0; chave[i] != '\0'; i++){
+		pos = posicao(chave[i]);
+		
+		//Verifica se ha alguma caracter invalido
+		if(pos == -1){
+			printf("Caracter invalido encontrado. Insercao interrompida");
+			return -1; // Caractere invalido, logo retorna -1
+		}
+		
+		// Cria um novo caminho para a arvore caso nao exista para esse caracter
+		if(atual ->c[pos] == NULL){
+			atual->c[pos] =  criarNo();
+		}
+		
+		if(atual->fim == true){
+			printf("A palavra ja esta inserida na arvore.\n");
+			return 0; // Retorna 0, ja que o valor ja existe
+		}
+		
+		// Avanca para um proximo nivel da arvores
+		atual = atual ->c[pos];
+	}
+	
+	// Coloca o ultimo no como fim da palavra e armazena toda a string
+	atual->fim = true;
+	strcpy(atual->palavra, chave);
+	
+	return 1; // Retorna 1 para indicar que a insercao foi bem sucedida
+}
