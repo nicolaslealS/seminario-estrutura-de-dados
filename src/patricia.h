@@ -22,10 +22,10 @@ typedef struct NoPat {
 
 } NOP;
 
-typedef NOP* PTP; //PTP significa "ponteiro para NOP" (NOP*)
+typedef NOP* PTP;  //PTP significa "ponteiro para NOP" (NOP*)
 //deixar mais facil, em vez de escrever NOP *raiz, usar o PTP raiz
 
-PTP criarFolha(char *chave);	//chave vai recer um texto e devolve (PTP), cria uma folhar nova com a chave dentro
+PTP criarFolha(char *chave);  //chave vai recer um texto e devolve (PTP), cria uma folhar nova com a chave dentro
 
 //recebe a chave e posiçao d, e devolve um int 0 1 ou -1(se a posiçao for invalida)
 int digitoPat(char *chave, int d);
@@ -33,8 +33,15 @@ int digitoPat(char *chave, int d);
 int buscarPat(PTP r, char *chave);	//Funcao buscar, recebe a raiz da arvoree e a chave procurada
 //vai devolver 1 se encontrou e 0 se nao encontrar nada, o PTP nao vai mudar na raiz
 
-int inserirPat(PTP *r, char *chave); //Funcao inserir, recebe o endereco da raiz e a  chave
+int inserirPat(PTP *r, char *chave);  //Funcao inserir, recebe o endereco da raiz e a  chave
 //aqui a insercao vai poder trocar a raiz
 // vai devolver 1 se inseriu, 0 se ja existe e -1 se for invalida
+
+void listarPat(PTP pt);  //Funcao listar, recebe um nó e mostra todas as chaves
+//nao vai devolver nada, so imprimir na tela
+
+void liberarPat(PTP pt);  //Funcao liberar, devolve para o sistema a memoria 
+//de todas os nos abaixo de pt, incluindo ele mesmo. nao devolve nada
+
 #endif
 

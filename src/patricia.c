@@ -170,3 +170,37 @@ int buscarPat(PTP r, char *chave){
 		}
 		return 1;
 }
+
+//Mostra todas as chaves da arvore em ordem crescente
+//so as folhas guardam chaves; os nós so guiam o caminho
+void listarPat(PTP pt){
+	
+	if(pt == NULL){
+		return;
+	}
+	
+	//mostra a chave
+	if(pt->digito == 0){
+		printf("%s\n", pt->chave);
+		return;
+	}
+	
+	listarPat(pt->esq);
+	listarPat(pt->dir);
+}
+
+//Libera os nós da arvore
+//primeiro libera o os filihos e depois o pai
+void liberarPat(PTP pt){
+	
+	if(pt == NULL){
+		return;
+	}
+	
+	//Primeiro libera os filhos, nas folhas eles sao NULL
+	liberarPat(pt->esq);
+	liberarPat(pt->dir);
+	
+	//Depois libera o proprio nó
+	free(pt);
+}
