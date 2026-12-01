@@ -61,7 +61,7 @@ int inserir(PT raiz, char *palavra){
 	// Verifica toda a palavra antes de alterar a arvore
 	for(i = 0; palavra[i] != '\0'; i++){
 		if(i >= TAM - 1 || posicao(palavra[i]) == -1){
-			printf("Caracter invalido encontrado ou palavra longa. Insercao interrompida");
+			printf("Caracter invalido encontrado ou palavra longa. Insercao interrompida.\n");
 			return -1;
 		}
 	}
@@ -148,7 +148,7 @@ static int removerRec(PT atual, char *palavra, int nivel, int *apagouNo){
 	if(palavra[nivel] == '\0'){
 		// Verifica se o no marca o fim da palavra
 		if(atual ->fim == true){
-			atual->fim false; // Tira a marcacao do final da palavra
+			atual->fim = false; // Tira a marcacao do final da palavra
 			atual->palavra[0] = '\0'; // Apaga a string guardada no No
 			
 			// Se o no nao tem filhos, o no pai pode libera-lo
@@ -174,7 +174,7 @@ static int removerRec(PT atual, char *palavra, int nivel, int *apagouNo){
 		// Se o atual tambem ficou sem uso, com nivel > 0 para evitar deletar a raiz
 		// atual->fim == false, para garantir que nao termina em outra palavra
 		// temFilhos(atual) para garantir que nao ha um filho ligado
-		if(nivel > 0 && atual->fim == false !temF(atual)){
+		if(nivel > 0 && atual->fim == false && !temF(atual)){
 			*apagouNo = true;
 		}
 	}
@@ -203,5 +203,5 @@ int remover(PT r, char *palavra){
 	int apagouNo = false;
 	
 	// Inicia a recursao a partir da raiz no primeiro caracter
-	return removerRec(r, palavra, 0, &apagouNo)
+	return removerRec(r, palavra, 0, &apagouNo);
 }
