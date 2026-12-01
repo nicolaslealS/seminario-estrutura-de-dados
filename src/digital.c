@@ -127,5 +127,81 @@ int buscar(PT r, char *palavra){
 	return 0;
 }
 
+// Cria uma funcao static (privada), para verificar se um no tem filho nao nulo
+static int temF(PT no){
+	int i;
+	for(i = 0; i < MAX; i++){
+		if(no->c[i] != NULL){
+			return true; // true, pois o no tem pelo menos 1 filho
+		}
+	}
+	return false; // false, pois o no nao tem nenhum filho;
+}
 
+// Cria uma funcao static recursiva, para auxiliar a funcao de remover
+static int removerRec(PT atual, char *palavra, int nivel, int *apagouNo){
+	if(atual == NULL){
+		return 0; // Palavra nao foi encontrada
+	}
+	
+	// Chegou ao final da palavra, pois se o caractere atual for '\0' quer dizer que a palavra inteira ja foi percorrida
+	if(palavra[nivel] == '\0'){
+		// Verifica se o no marca o fim da palavra
+		if(atual ->fim == true){
+			atual->fim false; // Tira a marcacao do final da palavra
+			atual->palavra[0] = '\0'; // Apaga a string guardada no No
+			
+			// Se o no nao tem filhos, o no pai pode libera-lo
+			if(!temF(atual)){
+				*apagouNo = true; // Mostra que o no foi apagado com sucesso
+			}
+			return 1; // Foi removido com sucesso
+		}
+		return 0; // Nao era uma palavra completa cadastrada
+	}
+	
+	int pos = posicao(palavra[nivel]); // Descobrir o indice da letra atual
+	int deveApagarF = false; // Variavel para saber se o filho precisara ser liberado
+	
+	// Usa algoritmo recursivo para o proximo caracter
+	int resultado = removerRec(atual->c[pos], palavra, nivel + 1, &deveApagarF);
+	
+	// Se o filho ficar vazio e sem uso:
+	if(deveApagarF){ 
+		free(atual->c[pos]); // Libera a memoria usada pelo filho
+		atual->c[pos] = NULL; // Faz o pai apontar pro nulo
+		
+		// Se o atual tambem ficou sem uso, com nivel > 0 para evitar deletar a raiz
+		// atual->fim == false, para garantir que nao termina em outra palavra
+		// temFilhos(atual) para garantir que nao ha um filho ligado
+		if(nivel > 0 && atual->fim == false !temF(atual)){
+			*apagouNo = true;
+		}
+	}
+	
+	// Repassa o resultado, podendo ser 1 se removeu ou 0 se nao existia
+	return resultado;
+} 
 
+// Funcao principal para remover 
+int remover(PT r, char *palavra){
+	int i;
+	
+	// Retorna -1 se os ponteiros forem nulos
+	if(r == NULL || palavra == NULL){
+		return -1;
+	}
+	
+	// Valida todos os caracteres antes de iniciar a remocao
+	for(i = 0; palavra[i] != '\0'; i++){
+		if(posicao(palavra[i]) == -1){
+			return -1; // Encontrou algum caracter invalido
+		}
+	}
+	
+	// Iniciada como falso, ja que nao apagou nenhum no ainda
+	int apagouNo = false;
+	
+	// Inicia a recursao a partir da raiz no primeiro caracter
+	return removerRec(r, palavra, 0, &apagouNo)
+}
