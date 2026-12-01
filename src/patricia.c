@@ -204,3 +204,65 @@ void liberarPat(PTP pt){
 	//Depois libera o proprio nó
 	free(pt);
 }
+
+int removerPat(PTP *r, char *chave){
+	PTP atual, pai, avo, irmao;
+	
+	//Arvore ainda vazia
+	if(*r == NULL){
+		return 0;
+	}
+	
+	//Vai descer ate a folha igual na busca
+	//mas vai guardar o pai e o avo de cada nó por onde passa
+	avo = NULL;
+	pai = NULL;
+	atual = *r;
+	while(atual->digito !=0){
+		avo = pai;
+		pai = atual;
+		if(digitoPat(chave, atual->digito) == 1){
+			atual = atual->dir;
+		}
+		else{
+			atual = atual->esq;
+		}
+	}
+	
+	//Se a chave for diferente, ela nao esta na arvore
+	if(strcmp(atual->chave, chave) != 0){
+		return 0;
+	}
+	
+	// A folha era a raiz (arvore com uma chave so): a arvore fica vazia
+	if(pai == NULL){
+		free(atual);
+		*r = NULL;
+		return 1;
+	}
+	
+	//Acha o rimao: o outro filho do pai
+	if(pai->esq == atual){
+		irmao = pai->dir;
+	}
+	else{
+		irmao = pai->esq;
+	}
+	
+	//O pai fica sem sentido com um filho so, entao o rimao sobe e ocupa o lugar do pai
+	if(avo == NULL){
+		*r = irmao;
+	}
+	else if(avo->esq == pai){
+		avo->esq = irmao;
+	}
+	else{
+		avo->dir = irmao;
+	}
+	
+	//libera a filha removida e o pai dela
+	free(atual);
+	free(pai);
+	
+	return 1;
+}

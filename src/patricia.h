@@ -43,5 +43,13 @@ void listarPat(PTP pt);  //Funcao listar, recebe um nó e mostra todas as chaves
 void liberarPat(PTP pt);  //Funcao liberar, devolve para o sistema a memoria 
 //de todas os nos abaixo de pt, incluindo ele mesmo. nao devolve nada
 
+
+int removerPat(PTP *r, char *chave);  //Funcao remover, remove uma chave da arvore
+//retorn q se removeu e 0 se a chave nao estava na arvore
+//desce até a folha, igual na busca, guardando o pai e o avô;
+//se a chave da folha for diferente da procurada, ela não está na árvore e retorna 0;
+//o irmão da folha, que é o outro filho do pai, sobe para o lugar do pai;
+//libera a folha e o pai.
+
 #endif
 
