@@ -30,5 +30,11 @@ PTP criarFolha(char *chave);	//chave vai recer um texto e devolve (PTP), cria um
 //recebe a chave e posiçao d, e devolve um int 0 1 ou -1(se a posiçao for invalida)
 int digitoPat(char *chave, int d);
 
+int buscarPat(PTP r, char *chave);	//Funcao buscar, recebe a raiz da arvoree e a chave procurada
+//vai devolver 1 se encontrou e 0 se nao encontrar nada, o PTP nao vai mudar na raiz
+
+int inserirPat(PTP *r, char *chave); //Funcao inserir, recebe o endereco da raiz e a  chave
+//aqui a insercao vai poder trocar a raiz
+// vai devolver 1 se inseriu, 0 se ja existe e -1 se for invalida
 #endif
 
