@@ -1,8 +1,4 @@
 #include "digital.h"
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <ctype.h>
 
 // Cria e inicializa um novo no
 PT criarNo(void)
@@ -54,7 +50,7 @@ int inserir(PT raiz, char *palavra){
 	int i, pos;
 	
 	// Verifica se a raiz ou string sao validas
-	if(raiz == NULL || palavra == NULL){
+	if(raiz == NULL || palavra == NULL || palavra[0] == '\0'){
 		return -1; // Retorna -1, pois a raiz ou string sao invalidas
 	}
 	
@@ -66,8 +62,9 @@ int inserir(PT raiz, char *palavra){
 		}
 	}
 	
+	
 	// Vai do primeiro ao ultimo caracter da polavra ate o \0 para terminar a busca
-	for(i = 0; palavra[i] != '\0'; i++){
+	for(i = 0; palavraMin[i] != '\0'; i++){
 		pos = posicao(palavra[i]);
 		
 		// Cria um novo caminho para a arvore caso nao exista para esse caracter
@@ -171,9 +168,9 @@ static int removerRec(PT atual, char *palavra, int nivel, int *apagouNo){
 		free(atual->c[pos]); // Libera a memoria usada pelo filho
 		atual->c[pos] = NULL; // Faz o pai apontar pro nulo
 		
-		// Se o atual tambem ficou sem uso, com nivel > 0 para evitar deletar a raiz
-		// atual->fim == false, para garantir que nao termina em outra palavra
-		// temFilhos(atual) para garantir que nao ha um filho ligado
+		/* Se o atual tambem ficou sem uso, com nivel > 0 para evitar deletar a raiz
+		 atual->fim == false, para garantir que nao termina em outra palavra
+		 temFilhos(atual) para garantir que nao ha um filho ligado */
 		if(nivel > 0 && atual->fim == false && !temF(atual)){
 			*apagouNo = true;
 		}
@@ -188,7 +185,7 @@ int remover(PT r, char *palavra){
 	int i;
 	
 	// Retorna -1 se os ponteiros forem nulos
-	if(r == NULL || palavra == NULL){
+	if(r == NULL || palavra == NULL || palavra[0] == '\0'){
 		return -1;
 	}
 	
@@ -204,4 +201,47 @@ int remover(PT r, char *palavra){
 	
 	// Inicia a recursao a partir da raiz no primeiro caracter
 	return removerRec(r, palavra, 0, &apagouNo);
+}
+
+//Mostra todas as palavras armazenadas na arvore em ordem alfabetica
+void listar(PT pt){
+	int i;
+	
+	// Verifica se a arvore esta vazia, se estiver retorna
+	if(pt == NULL){
+		printf("A arvore nao existe.\n");
+		return; 
+	}
+	
+	// Se o no marca o fim da palavra, a string e exibida
+	if(pt->fim == true){
+		printf("%s\n", pt->palavra);
+	}
+	
+	// Percorre de forma recursiva todos os 36 filhos para exibi-los
+	for(i = 0; i < MAX; i++){
+		if(pt ->c[i] != NULL){
+			listar(pt->c[i]);
+		}
+	}
+}
+
+// Libera toda a memoria alocada para a arvore
+void liberar(PT pt){
+	int i;
+	
+	//Verifica se a arvore esta vazia, se estiver retorna
+	if(pt == NULL){
+		return;
+	}
+	
+	// Libera recursivamente todos os filhos
+	for(i = 0; i < MAX; i++){
+		if(pt->c[i] != NULL){
+			liberar(pt->c[i]);
+			pt->c[i] = NULL; // O filho foi liberado e agora aponta para NULL
+		}
+	}
+	// Libera o no atual
+	free(pt);
 }
