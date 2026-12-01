@@ -48,6 +48,7 @@ int posicao(char d)
 int inserir(PT raiz, char *palavra){
 	PT atual = raiz;
 	int i, pos;
+	char palavraMin[TAM]; // Variavel usada para converter as letras em minusculas
 	
 	// Verifica se a raiz ou string sao validas
 	if(raiz == NULL || palavra == NULL || palavra[0] == '\0'){
@@ -60,12 +61,14 @@ int inserir(PT raiz, char *palavra){
 			printf("Caracter invalido encontrado ou palavra longa. Insercao interrompida.\n");
 			return -1;
 		}
+		palavraMin[i] = (char) tolower((unsigned char) palavra[i]); // Transforma qualquer caracter maiusculo em minusculo
 	}
+	palavraMin[i] = '\0'; // Finaliza a string
 	
 	
 	// Vai do primeiro ao ultimo caracter da polavra ate o \0 para terminar a busca
 	for(i = 0; palavraMin[i] != '\0'; i++){
-		pos = posicao(palavra[i]);
+		pos = posicao(palavraMin[i]);
 		
 		// Cria um novo caminho para a arvore caso nao exista para esse caracter
 		if(atual ->c[pos] == NULL){
@@ -83,7 +86,7 @@ int inserir(PT raiz, char *palavra){
 	
 	// Coloca o ultimo no como fim da palavra e armazena toda a string
 	atual->fim = true;
-	strcpy(atual->palavra, palavra);
+	strcpy(atual->palavra, palavraMin);
 	
 	return 1; // Retorna 1 para indicar que a insercao foi bem sucedida
 }
@@ -94,7 +97,7 @@ int buscar(PT r, char *palavra){
 	int i, pos;
 	
 	// Olha se esta vazia ou a string e invalida retornando -1
-	if(r == NULL || palavra ==  NULL){
+	if(r == NULL || palavra ==  NULL || palavra[0] == '\0'){
 		return -1;
 	}
 	
@@ -104,6 +107,7 @@ int buscar(PT r, char *palavra){
 		
 		// Se houver caracter invalido retorna -1
 		if(pos == -1){
+			printf("Caracter invalido encontrado ou palavra longa.\n");
 			return -1;
 		}
 		
@@ -135,7 +139,7 @@ static int temF(PT no){
 	return false; // false, pois o no nao tem nenhum filho;
 }
 
-// Cria uma funcao static recursiva, para auxiliar a funcao de remover
+// Cria	 uma funcao static recursiva, para auxiliar a funcao de remover
 static int removerRec(PT atual, char *palavra, int nivel, int *apagouNo){
 	if(atual == NULL){
 		return 0; // Palavra nao foi encontrada
@@ -158,6 +162,12 @@ static int removerRec(PT atual, char *palavra, int nivel, int *apagouNo){
 	}
 	
 	int pos = posicao(palavra[nivel]); // Descobrir o indice da letra atual
+	
+	// Verificacao para proteger de um caractere invalido
+	if(pos == -1){
+		return -1;
+	}
+	
 	int deveApagarF = false; // Variavel para saber se o filho precisara ser liberado
 	
 	// Usa algoritmo recursivo para o proximo caracter
