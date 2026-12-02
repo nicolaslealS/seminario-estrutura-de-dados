@@ -7,6 +7,9 @@
 
 #define TAM_DADO 47
 
+#define true 1
+#define false 0
+
 /* Gera 1000 palavras e 1000 numeros aleatorios.
    Os dados sao armazenados em um vetor embaralhado.
    Retorna 1 se conseguir gerar os dados e 0 se ocorrer erro. */

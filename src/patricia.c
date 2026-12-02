@@ -266,3 +266,16 @@ int removerPat(PTP *r, char *chave){
 	
 	return 1;
 }
+
+/* 	Converte um numero (0 a 100000) para uma chave binaria
+	com 17 digitos, completando com zeros a esquerda. */
+void numeroParaBinario(int numero, char *chave){
+	int i;
+	
+	// Preenche de tras para frente: o resto da divisao por 2 e o ultimo digito
+	for(i = 16; i >= 0; i--){
+		chave[i] = '0' + numero % 2;
+		numero = numero / 2;
+	}
+	chave[17] = '\0';
+}
