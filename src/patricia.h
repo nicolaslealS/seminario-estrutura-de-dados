@@ -51,9 +51,5 @@ int removerPat(PTP *r, char *chave);  //Funcao remover, remove uma chave da arvo
 //o irmão da folha, que é o outro filho do pai, sobe para o lugar do pai;
 //libera a folha e o pai.
 
-void numeroParaBinario(int numero, char *chave);  //Converte um numero (0 a 100000) para uma chave binaria
-//com 17 digitos, completando com zeros a esquerda. 
-//enquanto a digital recebe palavras e números
-//a Patricia recebe os números em binário.
 #endif
 
