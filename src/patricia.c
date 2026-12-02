@@ -24,30 +24,69 @@ PTP criarFolha(char *chave){
 	return novo;
 }
 
-//Vai retornar o digito da chave na posicao d
-//Retorna 0 ou 1, ou -1 se nao existir chave e se o caractere nao for 0 ou 1 
+/* 	Cada caractere da palavra vira 8 digitos (bits), pela tabela ASCII.
+	Ex.: 'a' = 97 = 01100001. A posicao d (1 = primeiro bit) diz qual bit olhar.
+	O '\0' do final tambem conta (00000000): assim nenhuma palavra
+	e prefixo de outra (ex.: casa e casaco se separam no '\0' de casa).
+	Retorna 0 ou 1, ou -1 se a posicao passar do final da palavra. */
 int digitoPat(char *chave, int d){
+	int pos, bit, valor, i;
 	
-	//Vai precisar estar entre 1 e o tramanho da chave
-	if(d < 1 || d> (int) strlen(chave)){
+	// Tamanho em bits: (letras + o '\0') x 8
+	if(d < 1 || d > ((int) strlen(chave) + 1) * 8){
 		return -1;
 	}
 	
-	//ex a posicao 1 fica na chave[0], a psocicao 2 fica na chave[1]...
-	if(chave [d - 1] == '0'){
+	pos = (d - 1) / 8;	// Qual caractere (0 = o primeiro)
+	bit = (d - 1) % 8;	// Qual bit dentro dele (0 = o da esquerda)
+	
+	// Pega o numero do caractere na tabela ASCII
+	valor = (unsigned char) chave[pos];
+	
+	// Divide por 2 ate o bit procurado virar o ultimo
+	for(i = 0; i < 7 - bit; i++){
+		valor = valor / 2;
+	}
+	
+	// O ultimo bit e o resto da divisao por 2
+	return valor % 2;
+}
+
+/* 	Prepara a palavra antes de usar na arvore: passa para minusculo
+	e confere se so tem a-z e 0-9, com tamanho entre 1 e TAMP - 1.
+	Retorna 1 se a palavra e valida e 0 se nao for. */
+int validarPat(char *chave){
+	int i;
+	
+	if(chave[0] == '\0'){
 		return 0;
 	}
 	
-	if(chave [d - 1] == '1'){
-		return 1;
+	for(i = 0; chave[i] != '\0'; i++){
+		
+		// Palavra longa demais nao cabe no no
+		if(i >= TAMP - 1){
+			return 0;
+		}
+		
+		// Transforma maiuscula em minuscula (igual na digital)
+		chave[i] = (char) tolower((unsigned char) chave[i]);
+		
+		if(!((chave[i] >= 'a' && chave[i] <= 'z') || (chave[i] >= '0' && chave[i] <= '9'))){
+			return 0;
+		}
 	}
-	
-	return -1;
+	return 1;
 }
 
 //vai buscar uma chave na arvore e retornar 1 se encontrou e 0 se nnao encontrou
 int buscarPat(PTP r, char *chave){
 	PTP atual = r;
+	
+	// Palavra invalida (vazia, longa ou com simbolo)
+	if(!validarPat(chave)){
+		return -1;
+	}
 	
 	if(atual == NULL){
 		return 0;
@@ -76,17 +115,11 @@ int buscarPat(PTP r, char *chave){
 	//Insere  uma chave na arvore e retorna 1 se inseriu, 0 se ja existia e -1 se for invalida
 	int inserirPat(PTP *r, char *chave){
 		PTP atual, pai, folha, interno;
-		int i, n, k;
+		int k;
 		
-		//Aqui vai validar a chave, se o tamanho estiver entre 1 e 32 com '0' e '1'
-		n = strlen(chave);
-		if(n == 0 || n > TAMP - 1){
+				// Valida a palavra (a-z e 0-9) e passa para minusculo
+		if(!validarPat(chave)){
 			return -1;
-		}
-		for(i = 1; i <= n; i++){
-			if(digitoPat(chave, i) == -1){
-				return -1;
-			}
 		}
 		
 		//Se a arvore for vazia a chave vira a raiz
@@ -208,6 +241,11 @@ void liberarPat(PTP pt){
 int removerPat(PTP *r, char *chave){
 	PTP atual, pai, avo, irmao;
 	
+		// Palavra invalida
+	if(!validarPat(chave)){
+		return -1;
+	}
+	
 	//Arvore ainda vazia
 	if(*r == NULL){
 		return 0;
@@ -278,4 +316,33 @@ void numeroParaBinario(int numero, char *chave){
 		numero = numero / 2;
 	}
 	chave[17] = '\0';
+}
+
+// Conta quantos nos a arvore tem (internos e folhas)
+int contarNosPat(PTP pt){
+	
+	if(pt == NULL){
+		return 0;
+	}
+	
+	// O proprio no mais os nos da esquerda e da direita
+	return 1 + contarNosPat(pt->esq) + contarNosPat(pt->dir);
+}
+
+/* 	Soma quantos nos uma busca visita para achar cada chave.
+	nivel e quantos nos ja foram visitados ate chegar em pt
+	(na primeira chamada, passa 1, que e a raiz). */
+int somaVisitasPat(PTP pt, int nivel){
+	
+	if(pt == NULL){
+		return 0;
+	}
+	
+	// Folha: a busca dessa chave visitou 'nivel' nos
+	if(pt->digito == 0){
+		return nivel;
+	}
+	
+	// No interno: soma o que acontece nas folhas da esquerda e da direita
+	return somaVisitasPat(pt->esq, nivel + 1) + somaVisitasPat(pt->dir, nivel + 1);
 }

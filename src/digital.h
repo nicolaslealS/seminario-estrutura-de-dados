@@ -49,4 +49,7 @@ void listar(PT pt);
 // Libera memoria da subarvore
 void liberar(PT pt);
 
+// Conta quantos nos a arvore tem, incluindo a raiz
+int contarNos(PT pt);
+
 #endif

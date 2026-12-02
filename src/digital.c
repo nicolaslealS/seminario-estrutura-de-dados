@@ -255,3 +255,19 @@ void liberar(PT pt){
 	// Libera o no atual
 	free(pt);
 }
+
+// Conta quantos nos a arvore tem, incluindo a raiz
+int contarNos(PT pt){
+	int i, total;
+	
+	if(pt == NULL){
+		return 0;
+	}
+	
+	// Conta o proprio no e soma os nos de cada um dos 36 filhos
+	total = 1;
+	for(i = 0; i < MAX; i++){
+		total = total + contarNos(pt->c[i]);
+	}
+	return total;
+}
