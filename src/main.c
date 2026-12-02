@@ -1,3 +1,4 @@
+
 #include <time.h>
 #include "digital.h"
 #include "digital.c"
@@ -41,7 +42,7 @@ static void MenuPatricia(PTP *raiz){
 	do{
 		printf("\n--- ARVORE PATRICIA ---\n");
 		printf("1 - Inserir\n");
-		printf("2 - Inserir palavra aleatoria\n");
+		printf("2 - Inserir palavras ou numeros aleatorias(os)\n");
 		printf("3 - Buscar\n");
 		printf("4 - Remover\n");
 		printf("5 - Listar\n");
@@ -52,58 +53,71 @@ static void MenuPatricia(PTP *raiz){
 
 		switch(op){
 			case 1:
-				printf("Palavra (a-z e 0-9): ");
+				printf("Palavra ou numero (a-z e 0-9): ");
 				scanf("%99s", chave);
 				res = inserirPat(raiz, chave);
 				if(res == 1){
-					printf("Chave inserida.\n");
+					printf("Palavra ou numero \"%s\" inserida(o).\n", chave);
 				}
 				else if(res == 0){
-					printf("A chave ja existe.\n");
+					printf("A palavra ou numero \"%s\" ja existe.\n", chave);
 				}
 				else{
-					printf("Palavra invalida (so a-z e 0-9, ate %d caracteres).\n", TAMP - 1);
+					printf("Palavra ou numero invalida(o) (so a-z e 0-9, ate %d caracteres).\n", TAMP - 1);
 				}
 				break;
 
 			case 2:
-				// Sorteia uma palavra do arquivo e insere na arvore
-				if(sortearDado(chave)){
-					res = inserirPat(raiz, chave);
-					if(res == 1){
-						printf("Palavra \"%s\" inserida.\n", chave);
+			{
+				int x, j;
+
+				printf("Digite a quantidade de chaves aleatorias que deseja adicionar: ");
+				scanf("%d", &x);
+
+				for(j = 0; j < x; j++){
+					// Sorteia uma palavra do arquivo e insere na arvore
+					if(sortearDado(chave)){
+						res = inserirPat(raiz, chave);
+						if(res == 1){
+							printf("Palavra ou numero \"%s\" inserida(o).\n", chave);
+						}
+						else{
+							printf("A palavra ou numero \"%s\" ja existe.\n", chave);
+						}
 					}
 					else{
-						printf("A palavra \"%s\" ja existe.\n", chave);
+						printf("Erro ao abrir o arquivo de palavras.\n");
+						break;
 					}
 				}
 				break;
+			}
 
 			case 3:
-				printf("Chave: ");
+				printf("Palavra ou numero: ");
 				scanf("%99s", chave);
 				// buscarPat recebe a raiz, nao o endereco, por isso *raiz
 				if(buscarPat(*raiz, chave) == 1){
-					printf("Chave encontrada.\n");
+					printf("Palavra ou numero \"%s\" encontrado(a).\n", chave);
 				}
 				else{
-					printf("Chave nao encontrada.\n");
+					printf("Palavra ou numero \"%s\" nao encontrado(a).\n", chave);
 				}
 				break;
 
 			case 4:
-				printf("Chave: ");
+				printf("Palavra ou numero: ");
 				scanf("%99s", chave);
 				if(removerPat(raiz, chave) == 1){
-					printf("Chave removida.\n");
+					printf("Palavra ou numero \"%s\" removido(a).\n", chave);
 				}
 				else{
-					printf("A chave nao estava na arvore.\n");
+					printf("A palavra ou numero \"%s\" nao estava na arvore.\n", chave);
 				}
 				break;
 
 			case 5:
-				printf("Chaves na arvore:\n");
+				printf("Palavras e numeros na arvore:\n");
 				listarPat(*raiz);
 				break;
 
@@ -133,7 +147,7 @@ static void MenuDigital(PT *raiz){
 	do{
 		printf("\n--- ARVORE DIGITAL ---\n");
 		printf("1 - Inserir\n");
-		printf("2 - Inserir palavra aleatoria\n");
+		printf("2 - Inserir palavras ou numeros aleatorios(as)\n");
 		printf("3 - Buscar\n");
 		printf("4 - Remover\n");
 		printf("5 - Listar\n");
@@ -144,65 +158,78 @@ static void MenuDigital(PT *raiz){
 
 		switch(op){
 			case 1:
-				printf("Palavra (a-z e 0-9): ");
+				printf("Palavra ou numero (a-z e 0-9): ");
 				scanf("%99s", palavra);
 				res = inserir(*raiz, palavra);
 				if(res == 1){
-					printf("Palavra inserida.\n");
+					printf("Palavra ou numero \"%s\" inserida(o).\n", palavra);
 				}
 				else if(res == 0){
-					printf("A palavra ja existe.\n");
+					printf("A palavra ou numero \"%s\" ja existe.\n", palavra);
 				}
 				else{
-					printf("Palavra invalida (so a-z e 0-9, ate %d caracteres).\n", TAM - 1);
+					printf("Palavra ou numero invalida(o) (so a-z e 0-9, ate %d caracteres).\n", TAM - 1);
 				}
 				break;
 
 			case 2:
-				// Sorteia uma palavra do arquivo e insere na arvore
-				if(sortearDado(palavra)){
-					res = inserir(*raiz, palavra);
-					if(res == 1){
-						printf("Palavra \"%s\" inserida.\n", palavra);
+			{
+				int x, j;
+
+				printf("Digite a quantidade de chaves aleatorias que deseja adicionar: ");
+				scanf("%d", &x);
+
+				for(j = 0; j < x; j++){
+					// Sorteia uma palavra do arquivo e insere na arvore
+					if(sortearDado(palavra)){
+						res = inserir(*raiz, palavra);
+						if(res == 1){
+							printf("Palavra ou numero \"%s\" inserida(o).\n", palavra);
+						}
+						else{
+							printf("A palavra ou numero \"%s\" ja existe.\n", palavra);
+						}
 					}
 					else{
-						printf("A palavra \"%s\" ja existe.\n", palavra);
+						printf("Erro ao abrir o arquivo de palavras.\n");
+						break;
 					}
 				}
 				break;
+			}
 
 			case 3:
-				printf("Palavra: ");
+				printf("Palavra ou numero: ");
 				scanf("%99s", palavra);
 				res = buscar(*raiz, palavra);
 				if(res == 1){
-					printf("Palavra encontrada.\n");
+					printf("Palavra ou numero \"%s\" encontrado(a).\n", palavra);
 				}
 				else if(res == 0){
-					printf("Palavra nao encontrada.\n");
+					printf("Palavra ou numero \"%s\" nao encontrado(a).\n", palavra);
 				}
 				else{
-					printf("Palavra invalida.\n");
+					printf("Palavra ou numero invalida(o).\n");
 				}
 				break;
 
 			case 4:
-				printf("Palavra: ");
+				printf("Palavra ou numero: ");
 				scanf("%99s", palavra);
 				res = remover(*raiz, palavra);
 				if(res == 1){
-					printf("Palavra removida.\n");
+					printf("Palavra ou numero \"%s\" removido(a).\n", palavra);
 				}
 				else if(res == 0){
-					printf("A palavra nao estava na arvore.\n");
+					printf("A palavra ou numero \"%s\" nao estava na arvore.\n", palavra);
 				}
 				else{
-					printf("Palavra invalida.\n");
+					printf("Palavra ou numero invalida(o).\n");
 				}
 				break;
 
 			case 5:
-				printf("Palavras na arvore:\n");
+				printf("Palavras e numeros na arvore:\n");
 				listar(*raiz);
 				break;
 
