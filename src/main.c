@@ -6,6 +6,31 @@
 #include "patricia.h"
 #include "patricia.c"
 
+// Caminho do arquivo de palavras, a partir da pasta onde o programa roda
+#define ARQUIVO_PALAVRAS "../testes/palavras.txt"
+
+// Palavras e numeros sorteados do arquivo (preenchido so na primeira vez)
+char dados[QTD_TOTAL][TAM_DADO];
+int dadosCarregados = false;
+
+/* 	Sorteia uma palavra (ou numero) do arquivo e copia para palavra.
+	Na primeira vez, le o arquivo com o gerarDados.
+	Retorna 1 se conseguiu e 0 se o arquivo nao abriu. */
+int sortearDado(char *palavra){
+
+	// Le o arquivo so uma vez
+	if(!dadosCarregados){
+		if(!gerarDados(dados, ARQUIVO_PALAVRAS)){
+			return 0;
+		}
+		dadosCarregados = true;
+	}
+
+	// Sorteia uma posicao de 0 a QTD_TOTAL - 1
+	strcpy(palavra, dados[rand() % QTD_TOTAL]);
+	return 1;
+}
+
 /* 	Menu da arvore Patricia.
 	Recebe o endereco da raiz, porque inserir, remover e liberar
 	podem trocar a raiz. */
@@ -16,10 +41,11 @@ static void MenuPatricia(PTP *raiz){
 	do{
 		printf("\n--- ARVORE PATRICIA ---\n");
 		printf("1 - Inserir\n");
-		printf("2 - Buscar\n");
-		printf("3 - Remover\n");
-		printf("4 - Listar\n");
-		printf("5 - Liberar\n");
+		printf("2 - Inserir palavra aleatoria\n");
+		printf("3 - Buscar\n");
+		printf("4 - Remover\n");
+		printf("5 - Listar\n");
+		printf("6 - Liberar\n");
 		printf("0 - Voltar\n");
 		printf("Opcao: ");
 		scanf("%d", &op);
@@ -41,6 +67,19 @@ static void MenuPatricia(PTP *raiz){
 				break;
 
 			case 2:
+				// Sorteia uma palavra do arquivo e insere na arvore
+				if(sortearDado(chave)){
+					res = inserirPat(raiz, chave);
+					if(res == 1){
+						printf("Palavra \"%s\" inserida.\n", chave);
+					}
+					else{
+						printf("A palavra \"%s\" ja existe.\n", chave);
+					}
+				}
+				break;
+
+			case 3:
 				printf("Chave: ");
 				scanf("%99s", chave);
 				// buscarPat recebe a raiz, nao o endereco, por isso *raiz
@@ -52,7 +91,7 @@ static void MenuPatricia(PTP *raiz){
 				}
 				break;
 
-			case 3:
+			case 4:
 				printf("Chave: ");
 				scanf("%99s", chave);
 				if(removerPat(raiz, chave) == 1){
@@ -63,12 +102,12 @@ static void MenuPatricia(PTP *raiz){
 				}
 				break;
 
-			case 4:
+			case 5:
 				printf("Chaves na arvore:\n");
 				listarPat(*raiz);
 				break;
 
-			case 5:
+			case 6:
 				// Libera todos os nos e a arvore volta a ficar vazia
 				liberarPat(*raiz);
 				*raiz = NULL;
@@ -94,10 +133,11 @@ static void MenuDigital(PT *raiz){
 	do{
 		printf("\n--- ARVORE DIGITAL ---\n");
 		printf("1 - Inserir\n");
-		printf("2 - Buscar\n");
-		printf("3 - Remover\n");
-		printf("4 - Listar\n");
-		printf("5 - Liberar\n");
+		printf("2 - Inserir palavra aleatoria\n");
+		printf("3 - Buscar\n");
+		printf("4 - Remover\n");
+		printf("5 - Listar\n");
+		printf("6 - Liberar\n");
 		printf("0 - Voltar\n");
 		printf("Opcao: ");
 		scanf("%d", &op);
@@ -119,6 +159,19 @@ static void MenuDigital(PT *raiz){
 				break;
 
 			case 2:
+				// Sorteia uma palavra do arquivo e insere na arvore
+				if(sortearDado(palavra)){
+					res = inserir(*raiz, palavra);
+					if(res == 1){
+						printf("Palavra \"%s\" inserida.\n", palavra);
+					}
+					else{
+						printf("A palavra \"%s\" ja existe.\n", palavra);
+					}
+				}
+				break;
+
+			case 3:
 				printf("Palavra: ");
 				scanf("%99s", palavra);
 				res = buscar(*raiz, palavra);
@@ -133,7 +186,7 @@ static void MenuDigital(PT *raiz){
 				}
 				break;
 
-			case 3:
+			case 4:
 				printf("Palavra: ");
 				scanf("%99s", palavra);
 				res = remover(*raiz, palavra);
@@ -148,12 +201,12 @@ static void MenuDigital(PT *raiz){
 				}
 				break;
 
-			case 4:
+			case 5:
 				printf("Palavras na arvore:\n");
 				listar(*raiz);
 				break;
 
-			case 5:
+			case 6:
 				/* 	Libera todos os nos, inclusive a raiz.
 					Como a digital sempre precisa de uma raiz, cria outra vazia. */
 				liberar(*raiz);
