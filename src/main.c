@@ -1,6 +1,10 @@
 #include <time.h>
 #include "digital.h"
+#include "digital.c"
+#include "randomizar.h"
+#include "randomizar.c"
 #include "patricia.h"
+#include "patricia.c"
 
 /* 	Menu da arvore Patricia.
 	Recebe o endereco da raiz, porque inserir, remover e liberar
