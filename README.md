@@ -7,6 +7,7 @@ O programa também possui uma opção para comparar o funcionamento e o consumo 
 
 ## Estrutura do projeto
 
+```text
 seminario-estrutura-de-dados/
 ├── src/
 │   ├── main.c
@@ -21,6 +22,7 @@ seminario-estrutura-de-dados/
 │   └── resultados/
 ├── .gitignore
 └── README.md
+```
 
 ## Compilação e execução
 
