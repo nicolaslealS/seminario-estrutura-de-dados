@@ -191,3 +191,7 @@ As funções de inserção, busca e remoção utilizam os seguintes valores de r
 - Yan Miguel
 - Nicolas Leal
 - Nicolas Marques
+- Cauan Braga
+- Jeferson Brandão
+- Anna Cecilia
+- Lucyellen Monteiro
