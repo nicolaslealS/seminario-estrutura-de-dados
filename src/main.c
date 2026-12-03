@@ -1,4 +1,3 @@
-
 #include <time.h>
 #include "digital.h"
 #include "digital.c"
